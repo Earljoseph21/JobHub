@@ -38,7 +38,7 @@ export default function GoalsLayout() {
         <Tabs.Screen
           name="index"
           options={{
-            title: "Your Bookings",
+            title: "Your Job",
             tabBarIcon: ({ color, size }) => (
               <Ionicons name="home" size={size} color={color} />
             ),
@@ -49,15 +49,12 @@ export default function GoalsLayout() {
         <Tabs.Screen
           name="create"
           options={{
-            title: "Book Tutor",
+            title: "Add Job",
             tabBarIcon: ({ color, size }) => (
               <Ionicons name="add-circle" size={size} color={color} />
             ),
           }}
         />
-
-        {/* ❌ REMOVE updategoals from Tabs */}
-        {/* Use router.push("/goals/updategoals?id=...") to navigate to this screen */}
       </Tabs>
     </GoalsProvider>
   );

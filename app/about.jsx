@@ -10,8 +10,8 @@ const About = () => {
           style={styles.container}
         >
       <View style={styles.content}>
-        <Text style={styles.title}>WheelWise</Text>
-        <Text style={styles.text}>"With WheelWise, every small step keeps your life in motion."</Text>
+        <Text style={styles.title}>JobHub</Text>
+        <Text style={styles.text}>"With JobHub, every small step keeps your life in motion."</Text>
       </View>
     </LinearGradient>
   );

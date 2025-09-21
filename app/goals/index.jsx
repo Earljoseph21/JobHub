@@ -40,11 +40,11 @@
     return (
       <LinearGradient colors={["#374169", "#4c5d70"]} style={{ flex: 1 }}>
         <SafeAreaView style={styles.safe}>
-          <Text style={styles.title}>Your Tutor Bookings</Text>
+          <Text style={styles.title}>Your Jobs</Text>
 
           {goals.length === 0 ? (
             <View style={styles.empty}>
-              <Text style={styles.emptyText}>No bookings yet. Tap "Create" to add one.</Text>
+              <Text style={styles.emptyText}>No Job yet. Tap "Create" to add your Job.</Text>
             </View>
           ) : (
             <FlatList

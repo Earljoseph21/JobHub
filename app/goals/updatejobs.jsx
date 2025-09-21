@@ -1,40 +1,42 @@
+// 📂 app/goals/updategoals.jsx
 import { useState } from "react";
 import { StyleSheet, Text, TextInput, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useGoals } from "../../hooks/useGoals";
+import { useGoals } from "../../context/GoalsContext"; // ✅ context path
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 
-const UpdateGoals = () => {
-  const { id, name: initialName = "", progress: initialProgress = 0 } = useLocalSearchParams();
-  const [name, setName] = useState(initialName);
-  const [progress, setProgress] = useState(String(initialProgress));
+const UpdateJobs = () => { // ✅ Renamed component to match imports
+  const { id, job: initialJob = "", category: initialCategory = "" } = useLocalSearchParams();
+  const [job, setJob] = useState(initialJob);
+  const [category, setCategory] = useState(initialCategory);
+
   const { updateGoal } = useGoals();
   const router = useRouter();
 
+ 
   if (!id) {
     return (
-      <LinearGradient
-        colors={["#6D94C5", "#6D94C5", "#96A78D"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 0, y: 1 }}
-        style={styles.container}
-      >
+      <LinearGradient colors={["#6D94C5", "#96A78D"]} style={styles.container}>
         <SafeAreaView style={styles.safe}>
-          <Text style={styles.title}>Update Booking</Text>
-          <Text style={styles.warning}>Please click Edit in your inserted booking.</Text>
+          <Text style={styles.title}>Update Job</Text>
+          <Text style={styles.warning}>
+            Please select a Job to edit from your list.
+          </Text>
         </SafeAreaView>
       </LinearGradient>
     );
   }
 
+ 
   const handleUpdate = async () => {
-    if (!name.trim() || isNaN(progress)) return;
-    await updateGoal(id, {
-      name,
-      progress: Number(progress),
-    });
-    router.replace("/goals");
+    if (!job.trim() || !category.trim()) {
+      alert("Please enter a valid job and category.");
+      return;
+    }
+
+    await updateGoal(id, { job, category });
+    router.replace("/goals/index"); 
   };
 
   return (
@@ -45,34 +47,35 @@ const UpdateGoals = () => {
       style={styles.container}
     >
       <SafeAreaView style={styles.safe}>
-        <Text style={styles.title}>Update Bookings</Text>
+        <Text style={styles.title}>Update Jobs</Text>
 
         <TextInput
           style={styles.input}
-          placeholder="Tutor Name"
+          placeholder="Job Name"
           placeholderTextColor="#aaa"
-          value={name}
-          onChangeText={setName}
+          value={job}
+          onChangeText={setJob}
         />
 
         <TextInput
           style={styles.input}
-          placeholder="Session Progress (%)"
+          placeholder="Category"
           placeholderTextColor="#aaa"
-          value={progress}
-          onChangeText={setProgress}
-          keyboardType="numeric"
+          value={category}
+          onChangeText={setCategory}
         />
 
-        {/* Updated Book Tutor Button */}
-        <Pressable onPress={handleUpdate} style={({ pressed }) => [styles.button, pressed && { opacity: 0.9 }]}>
+        <Pressable
+          onPress={handleUpdate}
+          style={({ pressed }) => [styles.button, pressed && { opacity: 0.9 }]}
+        >
           <LinearGradient
             colors={["#6C63FF", "#4E9FFF"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.buttonBackground}
           >
-            <Text style={styles.buttonText}>Book Tutor</Text>
+            <Text style={styles.buttonText}>Update Job</Text>
           </LinearGradient>
         </Pressable>
       </SafeAreaView>
@@ -80,12 +83,10 @@ const UpdateGoals = () => {
   );
 };
 
-export default UpdateGoals;
+export default UpdateJobs;
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  container: { flex: 1 },
   safe: {
     flex: 1,
     alignItems: "center",

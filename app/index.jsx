@@ -48,14 +48,14 @@ export default function Home() {
       end={{ x: 0, y: 1 }}
       style={styles.container}
     >
-      <Text style={styles.title}>Tutorly</Text>
+      <Text style={styles.title}>JobHub</Text>
 
       <Pressable
         style={styles.link}
         onPress={() => router.push("/goals")}
         accessibilityRole="button"
       >
-        <Text style={styles.linkText}>View Your Tutor</Text>
+        <Text style={styles.linkText}>View Your Job</Text>
       </Pressable>
 
       <Pressable
@@ -63,7 +63,7 @@ export default function Home() {
         onPress={() => router.push("/goals/create")}
         accessibilityRole="button"
       >
-        <Text style={styles.linkText}>Add a New Booking</Text>
+        <Text style={styles.linkText}>Add Your Job</Text>
       </Pressable>
     </LinearGradient>
   );
